@@ -24,7 +24,6 @@ Description (4 bytes): the minimum number of pages for the kernel stack
 - LA57 should be disabled
 - NX should be enabled and configured
 - Write-protect should be enabled
-- SMAP and SMEP should be enabled if present
 - `syscall`/`sysret` should be enabled
 - `rflags` should be configured according to the platform calling convention
 - `rbp` should be zeroed
