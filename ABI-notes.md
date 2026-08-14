@@ -64,3 +64,5 @@ struct named_handle_t {
 ```
 
 Additional handle names may be defined by the calling process, such as window management handles by a DE.
+
+System calls are identified by a modified UUIDv4. Arguments are passed in registers. Return values are 128-bit, and errors signalled by a negative return value.
