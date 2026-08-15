@@ -48,7 +48,8 @@ struct proc_info_t {
 
     // fields defined for `version >= 1`
     const struct named_handle_t* named_handles;
-    void (*exec_fn)(const struct proc_info_t*); // entrypoint of the original executable (ie where PT_INTERP should jump to after linking)
+    void* loader_info; // for now points to strict loader_info_elf_t
+                       // in future may point to different structs for other executable formats
     size_t argc;
     const char** argv;
 };
@@ -63,8 +64,17 @@ struct named_handle_t {
 #define HANDLE_NAME_STDOUT "io.stdout"
 #define HANDLE_NAME_STDERR "io.stderr"
 #define HANDLE_NAME_CWD "fs.cwd"
+
+struct loader_info_elf_t {
+    void (*exec_fn)(const struct proc_info_t*); // AT_ENTRY
+    size_t interpreter_base; // AT_BASE
+    void* pheaders; // AT_PHDR
+    size_t pheader_count; // AT_PHNUM
+}
 ```
 
 Additional handle names may be defined by the calling process, such as window management handles by a DE.
+
+`argv` will be terminated with a null entry, and then followed by a pointer to `proc_info_t` to allow language runtimes that only receive argc/argv to be able to parse `proc_info_t`.
 
 System calls are identified by a modified UUIDv4. Arguments are passed in registers. Return values are 128-bit, and errors signalled by a negative return value.
