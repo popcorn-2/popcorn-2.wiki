@@ -49,6 +49,8 @@ struct proc_info_t {
     // fields defined for `version >= 1`
     const struct named_handle_t* named_handles;
     void (*exec_fn)(const struct proc_info_t*); // entrypoint of the original executable (ie where PT_INTERP should jump to after linking)
+    size_t argc;
+    const char** argv;
 };
 
 struct named_handle_t {
