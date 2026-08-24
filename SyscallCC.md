@@ -38,11 +38,11 @@ The additional user defined types are supported by `pipc`:
 ### Calling convention
 
 1. The kernel initialised `gs` to point to the start of the by-ref region.
-2. The interface ordinal is placed in `rdx`.
+2. The interface ordinal is placed in `r12`.
 3. The implicit `self` handle is placed in bits 31:0 of `rax`.
 4. The flags value (defined below) is placed into bits 47:32 of `rax`.
 5. The method ordinal is placed in bits 63:48 of `rax`.
-6. Arguments are placed in order into `rdi`, `rsi`, `r10`, `r8`, `r9`.
+6. Arguments are placed in order into `rdi`, `rsi`, `rdx`, `r9`, `r8`.
 7. The kernel is entered with `syscall`.
 
 `rcx`, `r11`, and any registers used for parameter passing are not preserved.
