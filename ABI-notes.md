@@ -46,12 +46,15 @@ struct proc_info_t {
     char[7] magic; // "POPCRN\0"
     unsigned char version;
 
-    // fields defined for `version >= 1`
-    const struct named_handle_t* named_handles;
-    void* loader_info; // for now points to strict loader_info_elf_t
-                       // in future may point to different structs for other executable formats
-    size_t argc;
+    // fields defined for `version >= 0`
+
+    int argc;
     const char** argv;
+
+    const struct named_handle_t* named_handles;
+
+    size_t extra_ty;
+    void* extra_payload;
 };
 
 struct named_handle_t {
@@ -59,13 +62,16 @@ struct named_handle_t {
     int handle;
 };
 
-#define HANDLE_NAME_TERMINATOR ""
+#define HANDLE_NAME_TERMINATOR NULL
 #define HANDLE_NAME_STDIN "io.stdin"
 #define HANDLE_NAME_STDOUT "io.stdout"
 #define HANDLE_NAME_STDERR "io.stderr"
 #define HANDLE_NAME_CWD "fs.cwd"
 
-struct loader_info_elf_t {
+#define EXTRA_TY_NONE 0
+
+#define EXTRA_TY_LOADER_ELF 1
+struct extra_payload_elf_loader_t {
     void (*exec_fn)(const struct proc_info_t*); // AT_ENTRY
     size_t interpreter_base; // AT_BASE
     void* pheaders; // AT_PHDR
@@ -75,6 +81,4 @@ struct loader_info_elf_t {
 
 Additional handle names may be defined by the calling process, such as window management handles by a DE.
 
-`argv` will be terminated with a null entry, and then followed by a pointer to `proc_info_t` to allow language runtimes that only receive argc/argv to be able to parse `proc_info_t`.
-
-System calls are identified by a modified UUIDv4. Arguments are passed in registers. Return values are 128-bit, and errors signalled by a negative return value.
+`argv` will be terminated with a null entry.
